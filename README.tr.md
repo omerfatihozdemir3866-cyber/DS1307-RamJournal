@@ -4,7 +4,7 @@
 
 DS1307'nin 56 baytlık RAM alanının tamamını kullanarak en fazla 23 bayt saklar. Eski verileri önce yedekle. Örnek varsayılan olarak yalnızca okur. İki kayıt ve CRC kontrolü yarım kalan yazmada önceki kaydın okunmasına yardımcı olur. Pil biterse veriler kaybolabilir.
 
-**Deneysel 0.3.2.** Yazmaçlar yazılımla taklit edildi. Fiziksel DS1307 testi henüz yapılmadı.
+**Deneysel 0.3.3.** Yazmaçlar yazılımla taklit edildi. Fiziksel DS1307 testi henüz yapılmadı.
 
 **Yerel saat.** Modülde UTC saklanır. Saati yazdıran örnekler yerel saati, yanında UTC ile gösterir: `2026-12-20 18:00:00 (UTC 2026-12-20 15:00:00)`. Saat farkını kodun başındaki `UTC_OFFSET_MINUTES` satırından dakika olarak ayarla. Varsayılan 180'dir (Türkiye, UTC+3). Yalnızca UTC için 0 yaz. Yaz saati uygulanan ülkelerde değeri elle değiştirmek gerekir.
 
@@ -18,11 +18,11 @@ DS1307'nin 56 baytlık RAM alanının tamamını kullanarak en fazla 23 bayt sak
 
 ## Kurulum ve kullanım
 
-1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kullan. [ZIP dosyasını](https://github.com/omerfatihozdemir3866-cyber/DS1307-RamJournal/archive/refs/tags/v0.3.2.zip) indir ve Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle adımlarını izle.
+1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kullan. [ZIP dosyasını](https://github.com/omerfatihozdemir3866-cyber/DS1307-RamJournal/archive/refs/tags/v0.3.3.zip) indir ve Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle adımlarını izle.
 2. DS1307 modelini kart üzerindeki işaretten doğrula. Tek başına 0x68 adresi yeterli değildir. SDA, SCL, ortak GND, güç ve sinyal seviyelerini modülün belgesine göre kontrol et. ESP32 sinyal uçlarına doğrudan 5 V bağlama.
 3. QuickStart örneğini aç. Seri monitörde 115200 baud seç. Dönüş değerlerini kontrol et.
 
-## Otomatik saat eşitleme (0.3.2)
+## Otomatik saat eşitleme (0.3.3)
 
 [AutoSync örneği](examples/AutoSync/AutoSync.ino) tek başına çalışır. QuickStart eski davranışını korur. Wi-Fi ayarlarını yalnızca kendi kopyana gir. Boş bırakırsan sadece RTC kullanılır. Kartın saatini değiştirmeden önce modül modelini doğrula.
 
