@@ -6,6 +6,8 @@ Store small records in DS1307 battery-backed RAM with two alternating slots. A c
 
 **Experimental 0.3.2.** Register simulation only. Physical verification on DS1307 hardware is pending.
 
+**Local time.** The RTC stores UTC. Examples that print the time show local time with UTC beside it: `2026-12-20 18:00:00 (UTC 2026-12-20 15:00:00)`. Set `UTC_OFFSET_MINUTES` at the top of the sketch. The default is 180 (Türkiye, UTC+3). Use 0 for UTC. Daylight saving changes are not automatic.
+
 ## Set up Wi-Fi from a phone
 
 1. Only [PhoneSetup](examples/PhoneSetup/PhoneSetup.ino) requires **WiFiManager** by tzapu (2.0.17). Install it through Arduino Library Manager. Check the chip and pins before uploading. A successful network sync writes UTC to the RTC.
